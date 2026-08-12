@@ -2,12 +2,14 @@ const express = require('express');
 const path = require('path');
 const methodOverride = require('method-override');
 const expressLayouts = require('express-ejs-layouts');
+const ejs = require('ejs');
 const db = require('./data/db');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
-app.set('view engine', 'ejs');
+app.engine('js', ejs.__express);
+app.set('view engine', 'js');
 app.set('views', path.join(__dirname, 'views'));
 app.use(expressLayouts);
 app.set('layout', 'partials/layout');
